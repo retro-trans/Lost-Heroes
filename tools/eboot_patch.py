@@ -15,8 +15,10 @@ tools/eboot_decrypt.py; the output goes on the ISO as PSP_GAME/SYSDIR/EBOOT.BIN.
 
 Then tools/eboot_font4x.py adds the native 4x Latin glyph hook.
 
+--font1x leaves the 4x hook out (plain 1x-font variant; see apply_en.py --font1x).
+
 Usage:
-    python tools/eboot_patch.py <EBOOT.elf> <EBOOT.BIN out>
+    python tools/eboot_patch.py <EBOOT.elf> <EBOOT.BIN out> [--font1x]
 """
 import json
 import os
@@ -89,8 +91,10 @@ def main():
         raise SystemExit("input must be the decrypted ELF (tools/eboot_decrypt.py)")
     out, report = patch(elf)
     # native 4x Latin pages (tools/font4x.py): hook the glyph draw
-    import eboot_font4x
-    out, font4x = eboot_font4x.patch(out)
+    font4x = "left out (--font1x)"
+    if "--font1x" not in sys.argv:
+        import eboot_font4x
+        out, font4x = eboot_font4x.patch(out)
     open(dst, "wb").write(out)
     print(f"wrote {dst}; trims set: {report}; 4x hook: {font4x}")
 

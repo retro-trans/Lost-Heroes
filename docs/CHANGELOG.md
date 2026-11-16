@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.20 1x (diagnostic build, 2026-11-16, not released)
+- Report: the game crashes right after starting on a real PSP-2000. Build switch `--font1x` (`apply_en.py` and `eboot_patch.py`) makes a plain 1x-font variant from the same sources: no native 4x pages in Font14/Font10/FontStaff, no glyph hook in the EBOOT, title footer "v0.1.20 1x". `work/output/LostHeroes_EN_v0.1.20_1x.iso` boots and loads a save in PPSSPP. Note: the 4x EBOOT is 3.3 MB against 2.4 MB, because the hook writes segment 1's 0xd6d78-byte BSS out as zeros to append its code after it.
+
 ## Release 0.1.20 (2026-10-19)
 - Public release of build 0.1.20: `LostHeroes-English-0.1.20.xdelta` (from the original ISO) and `LostHeroes-English-0.1.16-to-0.1.20.xdelta` (from the published 0.1.16 image, checked against its SHA-256). Notes and canonical metadata in `docs/releases/`.
 

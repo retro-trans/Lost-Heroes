@@ -235,10 +235,13 @@ def add_glow(canvas, color, radius):
     return halo
 
 
+VARIANT = ""                # " 1x" for the plain-font build (apply_en.py --font1x)
+
+
 def build_version():
     """The build version shown on the title screen (VERSION at the project root)."""
     p = os.path.join(ROOT, "VERSION")
-    return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else "dev"
+    return (open(p, encoding="utf-8").read().strip() if os.path.exists(p) else "dev") + VARIANT
 
 
 def draw_box(img, box):

@@ -8,8 +8,12 @@ For each scope unit with English rows (work/translation/en/<pass>/*.en.json):
   * encode with latin.CODES, rebuild the table (mbb_write) for every copy.
 Untranslated rows keep their Japanese codes.
 
+--font1x builds the plain 1x-font variant: the native 4x Latin pages are left
+out of every font (pair it with tools/eboot_patch.py --font1x, which leaves out
+the glyph hook) and the title footer reads "v<version> 1x".
+
 Usage:
-    python tools/apply_en.py <ALLRES.PCK> <out ALLRES.PCK> [--dry-run]
+    python tools/apply_en.py <ALLRES.PCK> <out ALLRES.PCK> [--dry-run] [--font1x]
 """
 import glob
 import json
@@ -26,6 +30,16 @@ import repack
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = re.compile(r"\{([0-9A-F]{4})\}")
+FONT1X = "--font1x" in sys.argv
+
+
+def font_blob(path):
+    """A built font .tpc; for the 1x variant without its native 4x pages."""
+    blob = open(path, "rb").read()
+    if FONT1X:
+        import font4x
+        blob = font4x.write_tpc(blob, [(n, b) for n, b in font4x.read_pages(blob) if font4x.TAG not in n])
+    return blob
 NORMALISE = {"’": "'", "‘": "'", "“": '"', "”": '"', "—": "-", "–": "-",
              "…": "...", "é": "e", "è": "e", "à": "a", " ": " ", "→": "->",
              "×": "x", "☆": "*", "★": "*", "「": '"', "」": '"', "！": "!", "？": "?"}
@@ -183,7 +197,7 @@ def apply_staffroll(src, index, changes, unknown):
             entries[ei] = new
             done += 1
     changes[STAFF_TABLE] = mbb_write.rebuild(blob, strings)
-    font = open(font_path, "rb").read()
+    font = font_blob(font_path)
     changes["Font/FontStaff.tpc"] = font
     changes["Font/FontStaff.cmp::FontStaff.tpc"] = font
     return done
@@ -228,13 +242,15 @@ def main():
     for font in ("Font14", "Font10"):
         path = os.path.join(ROOT, "work/output/font", font + ".tpc")
         if os.path.exists(path):
-            blob = open(path, "rb").read()
+            blob = font_blob(path)
             changes[f"Font/{font}.tpc"] = blob
             changes[f"Font/{font}.cmp::{font}.tpc"] = blob
             # the boot pack carries its own copy of both fonts
             changes[f"Graph/STARTUP_pk.cmp::pack.pck::Font/{font}.tpc"] = blob
     # UI textures relabelled in English (specs in work/ui/tex, tools/tex_edit.py)
     import tex_edit
+    if FONT1X:
+        tex_edit.VARIANT = " 1x"
     tex = tex_edit.changes(src)
     changes.update(tex)
     print(f"textures relabelled: {len(tex)} copies")
