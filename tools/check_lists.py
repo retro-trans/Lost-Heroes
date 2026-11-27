@@ -9,6 +9,8 @@ Widths are VWF pixels at the font's 1x size, measured from game screenshots
     three-slot layout before the casino opens);
     the action list (Font14, 116) is wider
   * idle action status (WaitActMess section 2): character list, 116 (Font14)
+Sub-quest descriptions (QuestMess 0.52-0.99) must also fit 3 lines of 330 px:
+on the request board the 4th line is drawn over the reward line.
 
 Usage:
     python tools/check_lists.py
@@ -59,7 +61,14 @@ def main():
                 if w > limit:
                     bad += 1
                     print(f"{label}: {key} {w} > {limit}: {en}")
-    print(f"list check: {bad} name(s) too wide")
+    for key, en in sorted(rows.items()):
+        t, _, rid = key.partition("#")
+        if t == "Table/Quest/QuestMess.mbb" and rid.startswith("0.") and 52 <= int(rid[2:]) <= 99:
+            n = len(check_en.wrap(en, fonts["Font14"], 330))
+            if n > 3:
+                bad += 1
+                print(f"request board: {key} {n} lines > 3: {en}")
+    print(f"list check: {bad} name(s) too wide or too long")
 
 
 if __name__ == "__main__":
