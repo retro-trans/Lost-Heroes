@@ -153,7 +153,7 @@
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.3",
-   "en": "To set Idle Actions, use the Idle Action command in the Briefing Room."
+   "en": "To set Idle Actions, use Idle Play in the Briefing Room."
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.4",
@@ -165,7 +165,7 @@
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.6",
-   "en": "\"Training Facility Boost\": leveling it up increases the EXP gained while idle."
+   "en": "\"Training\": leveling it up increases the EXP gained while idle."
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.7",
@@ -173,7 +173,7 @@
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.8",
-   "en": "\"Security Duty\": leveling it up increases the Material you earn."
+   "en": "\"Security\": leveling it up increases the Material you earn."
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.9",
@@ -181,7 +181,7 @@
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.10",
-   "en": "\"Material Gathering\": leveling it up lets you gather better materials."
+   "en": "\"Gathering\": leveling it up lets you gather better materials."
   },
   {
    "key": "Table/Event/Tutorial/MainEventMess0007.mbb#0.11",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.21 (local test build, 2026-11-27, not released)
+- **Names that ran past their list columns.** Widths measured from screenshots (VWF pixels at 1x); new `tools/check_lists.py` checks each list:
+  - Idle Play actions (Rebuild Status, 55 px in Font10 in its three-slot layout; action list and character list 116): **Casino**, **Training**, **Security**, **Gathering** (status **Gathering C1**-**C7** / **EX**); result messages and the Idle Play tutorial follow. The screen header reads **Idle Play** like its button.
+  - Force list (152 px): element Forces **Fire / Lightning / Ice / Wind / Light ATK Up**; near-death Forces share **Low HP:** (ATK +20%, DEF +20%, Evasion +20%, Null Physical / Ranged / Slash); **HP Regen After Battle / Each Turn / per 3 Turns**, **Plasma Spark Light**, **Assist: Deathscythe**, **Call Gundam Spiegel**.
+  - Quest titles (quest log 228 px, Sub Quest board 185 px): 13 shortened, e.g. "What Lies Beyond the Locked Door?" -> **Beyond the Locked Door**.
+  - Main quest descriptions end with a period (46 lacked one, following the Japanese, which reads as cut off in English). Quest descriptions wrap at 330 px (`apply_en.py` WIDTH_CAP): the box ends 341 px in, and the slices allowed 350, so long lines touched or crossed its edge.
+
 ## 0.1.20 1x (diagnostic build, 2026-11-16, not released)
 - Report: the game crashes right after starting on a real PSP-2000. Build switch `--font1x` (`apply_en.py` and `eboot_patch.py`) makes a plain 1x-font variant from the same sources: no native 4x pages in Font14/Font10/FontStaff, no glyph hook in the EBOOT, title footer "v0.1.20 1x". `work/output/LostHeroes_EN_v0.1.20_1x.iso` boots and loads a save in PPSSPP. Note: the 4x EBOOT is 3.3 MB against 2.4 MB, because the hook writes segment 1's 0xd6d78-byte BSS out as zeros to append its code after it.
 

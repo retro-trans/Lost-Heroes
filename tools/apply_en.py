@@ -59,8 +59,17 @@ def load_english():
         for r in json.load(open(p, encoding="utf-8"))["rows"]:
             if r.get("en") is not None:
                 unit, rid = r["key"].rsplit("#", 1)
-                out.setdefault(unit, {})[rid] = (r["en"], pass_name, box.get(r["key"]))
+                b = box.get(r["key"])
+                if unit in WIDTH_CAP:
+                    w, lines = b or check_en.BOX[PASS_BOX[pass_name]]
+                    b = (min(w, WIDTH_CAP[unit]), lines)
+                out.setdefault(unit, {})[rid] = (r["en"], pass_name, b)
     return out
+
+
+# Boxes narrower than the width the slices give (measured in game): the quest
+# description box ends 341 px in (a 341 px line touches its edge).
+WIDTH_CAP = {"Table/Quest/QuestMess.mbb": 330}
 
 
 def padding_after_tags(jp_codes):

@@ -109,7 +109,7 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.14",
-   "en": "Light of the Plasma Spark"
+   "en": "Plasma Spark Light"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.15",
@@ -169,7 +169,7 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.30",
-   "en": "Assist: Deathscythe Hell"
+   "en": "Assist: Deathscythe"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.31",
@@ -217,7 +217,7 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.42",
-   "en": "Summon Gundam Spiegel"
+   "en": "Call Gundam Spiegel"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.51",
@@ -317,11 +317,11 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.75",
-   "en": "Fire Element ATK Up"
+   "en": "Fire ATK Up"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.76",
-   "en": "Lightning Element ATK Up"
+   "en": "Lightning ATK Up"
   }
  ],
  "notes": [

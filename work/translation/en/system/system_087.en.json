@@ -5,15 +5,15 @@
  "rows": [
   {
    "key": "Table/Skill/SkillName.mbb#2.77",
-   "en": "Ice Element ATK Up"
+   "en": "Ice ATK Up"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.78",
-   "en": "Wind Element ATK Up"
+   "en": "Wind ATK Up"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.79",
-   "en": "Light Element ATK Up"
+   "en": "Light ATK Up"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.80",
@@ -33,15 +33,15 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.84",
-   "en": "ATK +20% When Near Death"
+   "en": "Low HP: ATK +20%"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.85",
-   "en": "DEF +20% When Near Death"
+   "en": "Low HP: DEF +20%"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.86",
-   "en": "Evasion +20% When Near Death"
+   "en": "Low HP: Evasion +20%"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.87",
@@ -61,7 +61,7 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.91",
-   "en": "HP Recovery Each Turn"
+   "en": "HP Regen Each Turn"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.92",
@@ -73,15 +73,15 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.94",
-   "en": "Near Death: Null Physical"
+   "en": "Low HP: Null Physical"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.95",
-   "en": "Near Death: Null Ranged"
+   "en": "Low HP: Null Ranged"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.96",
-   "en": "Near Death: Null Slash"
+   "en": "Low HP: Null Slash"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.97",
@@ -89,7 +89,7 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.98",
-   "en": "HP Recovery Every 3 Turns"
+   "en": "HP Regen per 3 Turns"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.99",
@@ -101,7 +101,7 @@
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.101",
-   "en": "HP Recovery After Battle"
+   "en": "HP Regen After Battle"
   },
   {
    "key": "Table/Skill/SkillName.mbb#2.102",
